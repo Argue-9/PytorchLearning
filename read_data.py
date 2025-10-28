@@ -1,4 +1,5 @@
 from torch.utils.data import Dataset
+from PIL import Image
 
 class MyDataset(Dataset):
     def __init__(self, data):
