@@ -320,3 +320,77 @@ transform = transforms.Compose([
 
 
 
+# SSH配置上传Github
+
+2.打开终端并输入以下命令生成 SSH 密钥对：
+
+```
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+```
+
+3. **将公钥添加到 GitHub**
+
+1. **复制公钥**：
+    使用以下命令复制生成的 SSH 公钥：
+
+   ```
+   cat ~/.ssh/id_rsa.pub
+   ```
+
+2. **将公钥添加到 GitHub**：
+
+   - 登录到 [GitHub](https://github.com/)。
+   - 点击右上角的头像，选择 **Settings**。
+   - 在左侧菜单中，选择 **SSH and GPG keys**。
+   - 点击 **New SSH key**，在 **Title** 中输入一个描述，然后将复制的公钥粘贴到 **Key** 字段中，最后点击 **Add SSH key**。
+
+4. **确保 SSH 配置正确**
+
+有时，你可能有多个 SSH 密钥（例如一个用于 GitHub，另一个用于其他平台）。如果是这种情况，你需要确保 Git 使用正确的密钥。
+
+1. **编辑 SSH 配置文件**：
+    打开（或创建）`~/.ssh/config` 文件，并确保包含以下内容：
+
+   ```bash
+   Host github.com
+     User git
+     Hostname github.com
+     IdentityFile ~/.ssh/id_rsa  # 替换为你实际使用的密钥路径
+   ```
+
+2. **重新加载 SSH 配置**：
+    如果你编辑了 SSH 配置文件，可以通过以下命令重新加载配置：
+
+   ```bash
+   ssh-add ~/.ssh/id_rsa
+   ```
+
+5. **测试 SSH 连接**
+
+完成以上步骤后，使用以下命令测试 SSH 连接是否正常：
+
+```
+ssh -T git@github.com
+```
+
+如果配置正确，GitHub 会显示类似如下的信息：
+
+```bash
+Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+6. **推送代码**
+
+修改远程仓库 URL 为 SSH：
+
+```bash
+git remote set-url origin git@github.com:Argue-9/PytorchLearning.git
+```
+
+#### 
+
+配置好 SSH 后，重新尝试推送代码：
+
+```bash
+git push -u origin main
+```
